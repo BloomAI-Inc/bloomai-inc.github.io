@@ -20,18 +20,8 @@ profiles:
         <i class="fab fa-linkedin"></i>
       </a>
       
+ 
   - align: left
-    image: team-images/pahul-img.jpg
-    content: about_pahul.md
-    image_circular: true # crops the image to make it circular
-    more_info: >
-      <p>Pahul Preet Singh Kohli</p>
-      <p>Founding Engineer</p>
-      <a href="https://www.linkedin.com/in/pahul-preet-singh-kohli/" target="_blank">
-        <i class="fab fa-linkedin"></i>
-      </a>
-  
-  - align: right
     image: team-images/aman-img.jpg
     content: about_aman.md
     image_circular: true # crops the image to make it circular
@@ -42,7 +32,7 @@ profiles:
         <i class="fab fa-linkedin"></i>
       </a>
   
-  - align: left
+  - align: right
     image: team-images/saurabh-img.jpg
     content: about_saurabh.md
     image_circular: true
@@ -54,7 +44,7 @@ profiles:
       </a>
 
 
-  - align: right
+  - align: left
     image: team-images/kunal-img.png
     content: about_kunal.md
     image_circular: true # crops the image to make it circular
@@ -65,7 +55,7 @@ profiles:
         <i class="fab fa-linkedin"></i>
       </a>
   
-  - align: left
+  - align: right
     image: team-images/devansh-dutta.jpg
     content: about_devansh.md
     image_circular: true # crops the image to make it circular
