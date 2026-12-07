@@ -1,105 +1,104 @@
-name: Deploy site
-
-on:
-  push:
-    branches:
-      - master
-      - main
-    paths:
-      - "assets/**"
-      - "_sass/**"
-      - "_scripts/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!CONTRIBUTING.md"
-      - "!CUSTOMIZE.md"
-      - "!FAQ.md"
-      - "!INSTALL.md"
-      - "!README.md"
-  pull_request:
-    branches:
-      - master
-      - main
-    paths:
-      - "assets/**"
-      - "_sass/**"
-      - "_scripts/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
-      - "!CONTRIBUTING.md"
-      - "!CUSTOMIZE.md"
-      - "!FAQ.md"
-      - "!INSTALL.md"
-      - "!README.md"
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  deploy:
-    # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v4
-      - name: Setup Ruby 💎
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3.5"
-          bundler-cache: true
-      - name: Setup Python 🐍
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: "pip" # caching pip dependencies
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@main
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          propertyPath: "giscus.repo"
-          value: ${{ github.repository }}
-      - name: Install and Build 🔧
-        run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert
-          export JEKYLL_ENV=production
-          bundle exec jekyll build
-      - name: Purge unused CSS 🧹
-        run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
-      - name: Deploy 🚀
-        if: github.event_name != 'pull_request'
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: _site
+1| name: Deploy site
+2| 
+3| on:
+4|   push:
+5|     branches:
+6|       - master
+7|       - main
+8|     paths:
+9|       - "assets/**"
+10|       - "_sass/**"
+11|       - "_scripts/**"
+12|       - "**.bib"
+13|       - "**.html"
+14|       - "**.js"
+15|       - "**.liquid"
+16|       - "**/*.md"
+17|       - "**.yml"
+18|       - "Gemfile"
+19|       - "Gemfile.lock"
+20|       - "!.github/workflows/axe.yml"
+21|       - "!.github/workflows/broken-links.yml"
+22|       - "!.github/workflows/deploy-docker-tag.yml"
+23|       - "!.github/workflows/deploy-image.yml"
+24|       - "!.github/workflows/docker-slim.yml"
+25|       - "!.github/workflows/lighthouse-badger.yml"
+26|       - "!.github/workflows/prettier.yml"
+27|       - "!lighthouse_results/**"
+28|       - "!CONTRIBUTING.md"
+29|       - "!CUSTOMIZE.md"
+30|       - "!FAQ.md"
+31|       - "!README.md"
+32|   pull_request:
+33|     branches:
+34|       - master
+35|       - main
+36|     paths:
+37|       - "assets/**"
+38|       - "_sass/**"
+39|       - "_scripts/**"
+40|       - "**.bib"
+41|       - "**.html"
+42|       - "**.js"
+43|       - "**.liquid"
+44|       - "**/*.md"
+45|       - "**.yml"
+46|       - "Gemfile"
+47|       - "Gemfile.lock"
+48|       - "!.github/workflows/axe.yml"
+49|       - "!.github/workflows/broken-links.yml"
+50|       - "!.github/workflows/deploy-docker-tag.yml"
+51|       - "!.github/workflows/deploy-image.yml"
+52|       - "!.github/workflows/docker-slim.yml"
+53|       - "!.github/workflows/lighthouse-badger.yml"
+54|       - "!.github/workflows/prettier.yml"
+55|       - "!lighthouse_results/**"
+56|       - "!CONTRIBUTING.md"
+57|       - "!CUSTOMIZE.md"
+58|       - "!FAQ.md"
+59|       - "!README.md"
+60|   workflow_dispatch:
+61| 
+62| permissions:
+63|   contents: write
+64| 
+65| jobs:
+66|   deploy:
+67|     # available images: https://github.com/actions/runner-images#available-images
+68|     runs-on: ubuntu-latest
+69|     steps:
+70|       - name: Checkout 🛎️
+71|         uses: actions/checkout@v4
+72|       - name: Setup Ruby 💎
+73|         uses: ruby/setup-ruby@v1
+74|         with:
+75|           ruby-version: "3.3"
+76|           bundler-cache: true
+77|       - name: Setup Python 🐍
+78|         uses: actions/setup-python@v5
+79|         with:
+80|           python-version: "3.13"
+81|           cache: "pip" # caching pip dependencies
+82|       - name: Update _config.yml ⚙️
+83|         uses: fjogeleit/yaml-update-action@main
+84|         with:
+85|           commitChange: false
+86|           valueFile: "_config.yml"
+87|           propertyPath: "giscus.repo"
+88|           value: ${{ github.repository }}
+89|       - name: Install and Build 🔧
+90|         run: |
+91|           sudo apt-get update && sudo apt-get install -y imagemagick
+92|           pip3 install --upgrade nbconvert
+93|           export JEKYLL_ENV=production
+94|           bundle exec jekyll build
+95|       - name: Purge unused CSS 🧹
+96|         run: |
+97|           npm install -g purgecss
+98|           purgecss -c purgecss.config.js
+99|       - name: Deploy 🚀
+100|         if: github.event_name != 'pull_request'
+101|         uses: JamesIves/github-pages-deploy-action@v4
+102|         with:
+103|           folder: _site
+104| 
