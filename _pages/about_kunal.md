@@ -1,4 +1,4 @@
-I am a Full Stack Generative AI Engineer with 3+ years of experience delivering production-grade AI solutions across multi-agent systems, RAG pipelines, LLM optimization, and cloud deployments.
+I am a Full Stack Generative AI Engineer with 4+ years of experience delivering production-grade AI solutions across multi-agent systems, RAG pipelines, LLM optimization, and cloud deployments.
 
 My expertise is rooted in building high-impact AI systems. For example, I built financial AI engines using LLMs, Pinecone, MongoDB, and Chainlit, which successfully reduced manual analysis by 60%. I also designed multi-agent research workflows with GPT Researcher, MCP servers, and custom chat UIs.
 
