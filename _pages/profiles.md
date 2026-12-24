@@ -19,8 +19,7 @@ profiles:
       <a href="https://www.linkedin.com/in/amitshanker81/" target="_blank">
         <i class="fab fa-linkedin"></i>
       </a>
-      
- 
+
   - align: left
     image: team-images/aman-img.jpg
     content: about_aman.md
@@ -31,7 +30,7 @@ profiles:
       <a href="https://www.linkedin.com/in/amanaggarwal18/" target="_blank">
         <i class="fab fa-linkedin"></i>
       </a>
-  
+
   - align: right
     image: team-images/saurabh-img.jpg
     content: about_saurabh.md
@@ -43,7 +42,6 @@ profiles:
         <i class="fab fa-linkedin"></i>
       </a>
 
-
   - align: left
     image: team-images/kunal-img.png
     content: about_kunal.md
@@ -54,7 +52,7 @@ profiles:
       <a href="https://www.linkedin.com/in/kunal-genai-engineer/" target="_blank">
         <i class="fab fa-linkedin"></i>
       </a>
-  
+
   - align: right
     image: team-images/devansh-dutta.jpg
     content: about_devansh.md
@@ -66,5 +64,14 @@ profiles:
         <i class="fab fa-linkedin"></i>
       </a>
 
-
+  - align: left
+    image: team-images/srishti-profile.png
+    content: about_srishti.md
+    image_circular: true # crops the image to make it circular
+    more_info: >
+      <p> Srishti Gupta </p>
+      <p>AI Engineer</p>
+      <a href="https://www.linkedin.com/in/srishti-gupta27" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
 ---
